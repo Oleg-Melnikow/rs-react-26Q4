@@ -16,3 +16,12 @@
 - **Concepts explained:** Type assertion сама по себе не проверяет JSON во время выполнения; type guard должен проверять и присутствующие необязательные поля.
 - **TODO:** Добавить аналогичную runtime-проверку `ForecastResponse` при реализации `fetchCurrentWeather`.
 - **Skills used:** /log-decision
+
+## 2026-12-11 — Реализованы fetchCurrentWeather, searchCityWeather и нормализация единиц температуры
+
+- **Did:** Реализованы функции `fetchCurrentWeather` (с runtime-валидацией `ForecastResponse` через `isForecastResponse` и `isOpenMeteoCurrentWeather`) и `searchCityWeather` в `src/api/weatherApi.ts`; запрос погоды переведён на постоянное получение температуры в Цельсиях (`temperature_unit: 'celsius'`).
+- **Options considered:** Запрашивать температуру в единицах пользователя и переводить Фаренгейты в Цельсии перед сохранением или всегда запрашивать Цельсии и конвертировать значение только при отображении в UI.
+- **Decision & justification:** Выбран второй вариант: всегда запрашивать Цельсии, чтобы поле `WeatherInfo.tempC` строго соответствовало своему названию без потерь точности при двойной конвертации; выбранные единицы сохранять в `SearchedWeather` и `SavedLocation`, а при `imperial` форматировать температуру в Фаренгейтах на уровне интерфейса.
+- **Concepts explained:** Внутренняя модель хранит температуру в °C; выбор единиц для отображения не меняет смысл поля `tempC`.
+- **TODO:** Реализовать форматирование температуры в °C / °F в компонентах интерфейса (`WeatherCard`, `SavedLocations`) и покрыть `weatherApi.ts` unit-тестами.
+- **Skills used:** `/review`, `/log-decision`
