@@ -1,6 +1,7 @@
 import { useLocationRefetch } from '../hooks/useLocationRefetch';
 import type { SavedLocation, WeatherInfo } from '../types/weather';
 import { Button } from './Button';
+import { Loader } from './Loader';
 import { LocationWeatherDetails } from './LocationWeatherDetails';
 
 interface SavedLocationItemProps {
@@ -31,7 +32,7 @@ export function SavedLocationItem({
     <li>
       <h3>{name}</h3>
       {weather && <LocationWeatherDetails weather={weather} units={units} />}
-      {isLoading && <output>Updating...</output>}
+      {isLoading && <Loader label="Updating..." />}
       {status === 'error' && error && <p role="alert">{error}</p>}
       <div>
         <Button
@@ -39,7 +40,7 @@ export function SavedLocationItem({
           disabled={isLoading}
           label={isLoading ? 'Refetching...' : 'Refetch'}
         />
-        <Button onClick={() => onRemove(id)} label="Remove" />
+        <Button disabled={isLoading} onClick={() => onRemove(id)} label="Remove" />
       </div>
     </li>
   );
