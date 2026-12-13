@@ -88,3 +88,12 @@
 - **Concepts explained:** Персистируемый статус загрузки может не соответствовать активному запросу после перезапуска страницы; сбой записи в localStorage отличается от обновления React-состояния в памяти.
 - **TODO:** Добавить unit/integration-тесты для нормализации `loading`, отображения ошибки записи, поиска, сохранения/удаления и lifecycle индивидуального refetch.
 - **Skills used:** /review, /log-decision
+
+## 2026-12-13 — Реализованы ErrorBoundary и ErrorTrigger
+
+- **Did:** В `ErrorBoundary` добавлены `getDerivedStateFromError` для fallback UI и `componentDidCatch` для обработки ошибки с `ErrorInfo`; при наличии `onError` ошибка передаётся callback, иначе выводится через `console.error`. Кнопка `Try again` сбрасывает состояние и вызывает `onReset`; `App` перемонтирует boundary через изменение `key`. `ErrorTrigger` демонстрирует render error по кнопке `Simulate Error`.
+- **Options considered:** Логировать ошибку через `console.error` или передавать её через опциональный `onError` callback для тестов; сбрасывать boundary локально или перемонтировать поддерево через новый `key`.
+- **Decision & justification:** Выбран Error Boundary с видимым fallback, обработкой ошибки и сбросом через `onReset` + `key`; callback `onError` предусмотрен для проверки ошибки в тестах, а ошибка без callback записывается в консоль.
+- **Concepts explained:** `getDerivedStateFromError` задаёт fallback state; `componentDidCatch` выполняет побочную обработку; изменение `key` перемонтирует boundary и его дочернее поддерево.
+- **TODO:** Добавить RTL-интеграционные тесты на `Simulate Error`, fallback, `onError` и восстановление по `Try again`.
+- **Skills used:** /review, /log-decision
