@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from 'react';
 import type { Units } from '../types/weather';
+import { Button } from './Button';
 
 interface SearchBarProps {
   onSearch: (city: string, units: Units) => void;
@@ -21,6 +22,7 @@ export function SearchBar({ onSearch, isLoading }: SearchBarProps) {
 
   const trimmedCity = city.trim();
   const isSubmitDisabled = isLoading || trimmedCity.length === 0;
+  const buttonLabel = isLoading ? 'Searching...' : 'Search';
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -59,9 +61,7 @@ export function SearchBar({ onSearch, isLoading }: SearchBarProps) {
           ))}
         </select>
       </div>
-      <button type="submit" disabled={isSubmitDisabled}>
-        {isLoading ? 'Searching...' : 'Search'}
-      </button>
+      <Button type="submit" disabled={isSubmitDisabled} label={buttonLabel} />
     </form>
   );
 }
