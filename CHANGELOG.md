@@ -70,3 +70,12 @@
 - **Concepts explained:** Контролируемые поля хранят значения в React-состоянии; тесты проверяют входные действия пользователя и результат, наблюдаемый через callback.
 - **TODO:** Добавить и запустить unit-тесты `SearchBar` для этих трёх сценариев.
 - **Skills used:** /review, /log-decision
+
+## 2026-12-13 — Реализованы форматирование погоды и WeatherCard
+
+- **Did:** В `src/utils/weatherFormat.ts` реализованы `formatTemperature`, `getWeatherDescription` и `formatUpdatedTime`; `WeatherCard` отображает название места, температуру в выбранных единицах, описание погоды, время обновления и кнопку сохранения.
+- **Options considered:** Проверять пользовательски видимое поведение с помощью React Testing Library или сосредоточиться на внутренних деталях реализации.
+- **Decision & justification:** В Feature 8 проверить через RTL (`render`, `screen`, `userEvent`) температуру в `metric` (°C) и округлённый перевод в `imperial` (°F), описание WMO-кода, вызов `onSave` по кнопке `Save`, а также disabled-кнопку с текстом `Saved` при `isSaved={true}`.
+- **Concepts explained:** Функции форматирования отделяют представление чисел и кодов погоды от разметки карточки; тесты пользовательского поведения проверяют результат, видимый пользователю.
+- **TODO:** Добавить unit-тесты утилит и `WeatherCard` на перечисленные сценарии.
+- **Skills used:** /review, /log-decision
