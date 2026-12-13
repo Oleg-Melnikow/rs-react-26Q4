@@ -41,12 +41,6 @@ function isSavedLocationsArray(value: unknown): value is SavedLocation[] {
   return Array.isArray(value) && value.every((item) => isSavedLocation(item));
 }
 
-function normalizeLocations(items: SavedLocation[]): SavedLocation[] {
-  return items.map((item) =>
-    item.status === 'loading' ? { ...item, status: item.weather ? 'success' : 'idle' } : item,
-  );
-}
-
 function createLocationActions(dispatch: (action: SavedLocationsAction) => void) {
   return {
     addLocation: (location: SavedLocation) => dispatch({ type: 'ADD_LOCATION', payload: location }),
@@ -60,7 +54,7 @@ function createLocationActions(dispatch: (action: SavedLocationsAction) => void)
 }
 
 export function useSavedLocations() {
-  const [rawLocations, setLocations, storageError] = useLocalStorage<SavedLocation[]>(
+  const [locations, setLocations, storageError] = useLocalStorage<SavedLocation[]>(
     STORAGE_KEY,
     [],
     isSavedLocationsArray,
@@ -76,7 +70,7 @@ export function useSavedLocations() {
   const actions = useMemo(() => createLocationActions(dispatch), [dispatch]);
 
   return {
-    locations: normalizeLocations(rawLocations),
+    locations,
     storageError,
     ...actions,
   } as const;
