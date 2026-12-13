@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 function readFromStorage<T>(
   key: string,
@@ -35,21 +35,37 @@ export function useLocalStorage<T>(
   const [storedValue, setStoredValue] = useState<T>(() =>
     readFromStorage(key, initialValue, validate),
   );
+  const [storageError, setStorageError] = useState<string | null>(null);
 
   if (key !== prevKey) {
     setPrevKey(key);
     setStoredValue(readFromStorage(key, initialValue, validate));
+    setStorageError(null);
   }
 
-  useEffect(() => {
-    if (typeof window === 'undefined') {
-      return;
-    }
+  const setValue = useCallback(
+    (valueOrUpdater: T | ((prev: T) => T)) => {
+      setStoredValue((prev) => {
+        const nextValue =
+          typeof valueOrUpdater === 'function'
+            ? (valueOrUpdater as (prevState: T) => T)(prev)
+            : valueOrUpdater;
 
-    try {
-      window.localStorage.setItem(key, JSON.stringify(storedValue));
-    } catch {}
-  }, [key, storedValue]);
+        if (typeof window !== 'undefined') {
+          try {
+            window.localStorage.setItem(key, JSON.stringify(nextValue));
+            setStorageError(null);
+          } catch (err: unknown) {
+            const message = err instanceof Error ? err.message : 'Failed to save to storage';
+            setStorageError(message);
+          }
+        }
 
-  return [storedValue, setStoredValue] as const;
+        return nextValue;
+      });
+    },
+    [key],
+  );
+
+  return [storedValue, setValue, storageError] as const;
 }
