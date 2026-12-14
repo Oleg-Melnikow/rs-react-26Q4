@@ -106,3 +106,12 @@
 - **Concepts explained:** Тесты разделяются по уровням: чистую логику можно проверять отдельно, а пользовательские потоки — через интерфейс; сеть и хранилище изолируются от реального окружения.
 - **TODO:** Реализовать тесты по выбранной стратегии и проверить покрытие через `pnpm coverage`.
 - **Skills used:** /options, /log-decision
+
+## 2026-12-14 — Завершено тестирование Feature 8
+
+- **Did:** Добавлены unit- и интеграционные тесты в `src/api/weatherApi.test.ts`, `src/reducers/savedLocationsReducer.test.ts`, `src/hooks/useLocalStorage.test.ts` и `src/App.test.tsx`. Проверены геокодинг без `results`, ошибки API, reducer, инициализация/валидация/смена ключа и ошибка записи localStorage, пользовательские потоки поиска, переключения units, сохранения/удаления/refetch, восстановление Error Boundary и abort запроса при unmount. Выполнены 18 тестов; coverage: 95.65% statements, 85.46% branches, 100% functions, 96.71% lines.
+- **Options considered:** Пользовательские доступные запросы и действия RTL (`getByRole`, `getByLabelText`, `getByText`, `userEvent`) вместо проверки внутренних деталей; отдельные unit-тесты API/reducer/hook и интеграционные проверки через `App` вместо тестирования только через UI; `vi.stubGlobal('fetch', ...)` вместо MSW.
+- **Decision & justification:** «Использовать Vitest и React Testing Library, ориентированные на пользовательское поведение и полную изоляцию внешних зависимостей, вместо проверки внутренних деталей реализации»; изолированные тесты покрывают API, reducer и hook, а интеграционные — пользовательские потоки.
+- **Concepts explained:** Моки `fetch` и очистка `localStorage` делают тесты детерминированными; unit- и интеграционные тесты проверяют логику и пользовательские сценарии на подходящем уровне.
+- **TODO:** Требования Feature 8 выполнены; по этой функции открытых задач нет.
+- **Skills used:** /review, /log-decision
