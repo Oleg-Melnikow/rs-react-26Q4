@@ -14,7 +14,7 @@ export function WeatherCard({ weather, isSaved, onSave }: WeatherCardProps) {
   const handleSave = () => onSave(weather);
 
   return (
-    <section aria-label="Current weather">
+    <section aria-label="Current weather" className="current-weather">
       <h2>{name}</h2>
       <LocationWeatherDetails weather={metrics} units={units} />
       <Button onClick={handleSave} disabled={isSaved} label={isSaved ? 'Saved' : 'Save'} />

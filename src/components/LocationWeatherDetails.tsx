@@ -12,7 +12,7 @@ interface LocationWeatherDetailsProps {
 
 export function LocationWeatherDetails({ weather, units }: LocationWeatherDetailsProps) {
   return (
-    <div>
+    <div className="weather-details">
       <p>{formatTemperature(weather.tempC, units)}</p>
       <p>{getWeatherDescription(weather.code)}</p>
       <p>Updated at: {formatUpdatedTime(weather.fetchedAt)}</p>

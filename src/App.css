@@ -53,6 +53,7 @@ button {
   border-radius: 0.5rem;
   background: #2563eb;
   color: #ffffff;
+  font-size: 16px;
   font-weight: 500;
   cursor: pointer;
 }
@@ -79,7 +80,7 @@ ul {
   gap: 1rem;
 }
 
-li {
+.location-item {
   padding: 1rem;
   border: 1px solid #e2e8f0;
   border-radius: 0.75rem;
@@ -87,10 +88,15 @@ li {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 10px;
 }
 
-li div:last-child {
+.location-item h3 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.location-item div:last-child {
   display: flex;
   gap: 0.5rem;
 }
@@ -119,6 +125,26 @@ li div:last-child {
   border-top-color: #2563eb;
   border-radius: 50%;
   animation: spin 0.75s linear infinite;
+}
+
+.current-weather,
+.weather-details {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.current-weather {
+  width: 250px;
+  gap: 10px;
+}
+
+.current-weather h2 {
+  margin: 0;
+}
+
+.weather-details p {
+  margin: 0;
 }
 
 @keyframes spin {

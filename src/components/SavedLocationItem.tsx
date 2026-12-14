@@ -29,7 +29,7 @@ export function SavedLocationItem({
   });
 
   return (
-    <li>
+    <li className="location-item">
       <h3>{name}</h3>
       {weather && <LocationWeatherDetails weather={weather} units={units} />}
       {isLoading && <Loader label="Updating..." />}
