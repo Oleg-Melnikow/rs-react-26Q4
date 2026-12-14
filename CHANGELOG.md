@@ -97,3 +97,12 @@
 - **Concepts explained:** `getDerivedStateFromError` задаёт fallback state; `componentDidCatch` выполняет побочную обработку; изменение `key` перемонтирует boundary и его дочернее поддерево.
 - **TODO:** Добавить RTL-интеграционные тесты на `Simulate Error`, fallback, `onError` и восстановление по `Try again`.
 - **Skills used:** /review, /log-decision
+
+## 2026-12-14 — Выбрана стратегия тестирования Feature 8
+
+- **Did:** Зафиксирована многоуровневая стратегия тестирования проекта с Vitest и React Testing Library до написания тестов.
+- **Options considered:** Для UI — пользовательские запросы и действия против проверки внутренних деталей; для логики — отдельные тесты reducer/custom hook против только интеграционных проверок; для сети — `vi.stubGlobal('fetch', ...)` против MSW.
+- **Decision & justification:** Проверять доступное пользователю поведение через `getByRole`, `getByLabelText`, `getByText` и `userEvent`; мокировать глобальный `fetch` и очищать `localStorage` для детерминированности; покрыть API-слой, reducer и `useLocalStorage` изолированными тестами, пользовательские потоки — интеграционными тестами `App`, чтобы достичь ≥80% покрытия statements.
+- **Concepts explained:** Тесты разделяются по уровням: чистую логику можно проверять отдельно, а пользовательские потоки — через интерфейс; сеть и хранилище изолируются от реального окружения.
+- **TODO:** Реализовать тесты по выбранной стратегии и проверить покрытие через `pnpm coverage`.
+- **Skills used:** /options, /log-decision
