@@ -38,7 +38,17 @@ function isSavedLocation(value: unknown): value is SavedLocation {
 }
 
 function isSavedLocationsArray(value: unknown): value is SavedLocation[] {
-  return Array.isArray(value) && value.every((item) => isSavedLocation(item));
+  if (!Array.isArray(value) || !value.every((item) => isSavedLocation(item))) {
+    return false;
+  }
+
+  for (const item of value) {
+    if (item.status === 'loading') {
+      item.status = item.weather ? 'success' : 'idle';
+    }
+  }
+
+  return true;
 }
 
 function createLocationActions(dispatch: (action: SavedLocationsAction) => void) {
