@@ -67,6 +67,26 @@ function isCharactersListResponse(value: unknown): value is CharactersListRespon
   );
 }
 
+async function safeFetch(url: string, signal?: AbortSignal): Promise<Response> {
+  try {
+    return await fetch(url, { signal });
+  } catch (err: unknown) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      throw err;
+    }
+    throw new Error('Network error or too many requests. Please wait a moment and try again.', {
+      cause: err,
+    });
+  }
+}
+
+function throwApiError(status: number, fallbackMessage: string): never {
+  if (status === 429) {
+    throw new Error('Too many requests. Please wait a moment and try again.');
+  }
+  throw new Error(`${fallbackMessage} (status ${status})`);
+}
+
 export async function fetchCharacters({
   page,
   search = '',
@@ -80,14 +100,14 @@ export async function fetchCharacters({
     url.searchParams.set('name', trimmedSearch);
   }
 
-  const response = await fetch(url.toString(), { signal });
+  const response = await safeFetch(url.toString(), signal);
 
   if (response.status === 404) {
     return EMPTY_LIST_RESPONSE;
   }
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch characters (status ${response.status})`);
+    throwApiError(response.status, 'Failed to fetch characters');
   }
 
   const data: unknown = await response.json();
@@ -99,16 +119,14 @@ export async function fetchCharacters({
 }
 
 export async function fetchCharacterById(id: string, signal?: AbortSignal): Promise<Character> {
-  const response = await fetch(`${API_BASE_URL}/${encodeURIComponent(id)}`, {
-    signal,
-  });
+  const response = await safeFetch(`${API_BASE_URL}/${encodeURIComponent(id)}`, signal);
 
   if (response.status === 404) {
     throw new Error('Character not found');
   }
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch character details (status ${response.status})`);
+    throwApiError(response.status, 'Failed to fetch character details');
   }
 
   const data: unknown = await response.json();
