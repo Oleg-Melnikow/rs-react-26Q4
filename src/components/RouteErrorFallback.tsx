@@ -1,4 +1,6 @@
-import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
+import { isRouteErrorResponse, useRouteError } from 'react-router';
+import styles from './RouteErrorFallback.module.css';
+import { LinkButton } from './LinkButton/LinkButton';
 
 export function RouteErrorFallback() {
   const error = useRouteError();
@@ -14,10 +16,10 @@ export function RouteErrorFallback() {
   }
 
   return (
-    <div role="alert">
-      <h2>{title}</h2>
-      <p>{message}</p>
-      <Link to="/characters?page=1">Back to catalog</Link>
+    <div role="alert" className={styles.container}>
+      <h2 className={styles.title}>{title}</h2>
+      <p className={styles.message}>{message}</p>
+      <LinkButton path="/characters?page=1" />
     </div>
   );
 }
