@@ -1,4 +1,4 @@
-const API_BASE_URL = 'https://rickandmortyapi.com/api/character';
+export const API_BASE_URL = 'https://rickandmortyapi.com/api/character';
 
 export interface Character {
   id: number;
