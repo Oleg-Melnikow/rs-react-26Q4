@@ -1,5 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 
+const MOCK_AVATAR =
+  'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
 const rick = {
   id: 1,
   name: 'Rick Sanchez',
@@ -8,7 +11,7 @@ const rick = {
   gender: 'Male',
   origin: { name: 'Earth (C-137)' },
   location: { name: 'Citadel of Ricks' },
-  image: 'https://rickandmortyapi.com',
+  image: MOCK_AVATAR,
 };
 
 const morty = {
@@ -19,14 +22,17 @@ const morty = {
   gender: 'Male',
   origin: { name: 'unknown' },
   location: { name: 'Citadel of Ricks' },
-  image: 'https://rickandmortyapi.com',
+  image: MOCK_AVATAR,
 };
 
-async function mockCharactersApi(page: Page) {
+async function mockCharactersApi(page: Page, onDetailsRequest?: () => Promise<void>) {
   await page.route('**/api/character**', async (route) => {
     const url = new URL(route.request().url());
 
     if (url.pathname.endsWith('/api/character/1')) {
+      if (onDetailsRequest) {
+        await onDetailsRequest();
+      }
       await route.fulfill({ json: rick });
       return;
     }
@@ -44,6 +50,16 @@ async function mockCharactersApi(page: Page) {
       await route.fulfill({
         status: 404,
         json: { error: 'There is nothing here' },
+      });
+      return;
+    }
+
+    if (name === 'Rick') {
+      await route.fulfill({
+        json: {
+          info: { count: 1, pages: 1, next: null, prev: null },
+          results: [rick],
+        },
       });
       return;
     }
@@ -82,15 +98,23 @@ test('redirects root to /characters?page=1 and supports pagination with browser 
 
   await page.goForward();
   await expect(page).toHaveURL(/\/characters\?page=2$/u);
+  await expect(page.getByText('Morty Smith')).toBeVisible();
 });
 
 test('searches characters, resets page to 1, and handles empty results', async ({ page }) => {
   await page.goto('/characters?page=2');
   await expect(page.getByText('Morty Smith')).toBeVisible();
 
-  await page.getByLabel(/search characters/iu).fill('Unknown');
-  await page.getByRole('button', { name: /^search$/iu }).click();
+  const searchInput = page.getByLabel(/search characters/iu);
+  const searchButton = page.getByRole('button', { name: /^search$/iu });
 
+  await searchInput.fill('Rick');
+  await searchButton.click();
+  await expect(page).toHaveURL(/\/characters\?page=1&search=Rick$/u);
+  await expect(page.getByText('Rick Sanchez')).toBeVisible();
+
+  await searchInput.fill('Unknown');
+  await searchButton.click();
   await expect(page).toHaveURL(/\/characters\?page=1&search=Unknown$/u);
   await expect(page.getByText(/no characters found/iu)).toBeVisible();
 
@@ -99,26 +123,47 @@ test('searches characters, resets page to 1, and handles empty results', async (
   await expect(page.getByText('Rick Sanchez')).toBeVisible();
 });
 
-test('opens and closes character details in Outlet while preserving query params', async ({
-  page,
-}) => {
+test('opens, closes, and handles 404 for character details in Outlet', async ({ page }) => {
+  let releaseDetails!: () => void;
+  const detailsGate = new Promise<void>((resolve) => {
+    releaseDetails = resolve;
+  });
+
+  await page.unroute('**/api/character**');
+  await mockCharactersApi(page, () => detailsGate);
+
   await page.goto('/characters?page=1&search=Rick');
+  await expect(page.getByRole('button', { name: /close/iu })).toBeHidden();
 
   await page.getByRole('link', { name: /rick sanchez/iu }).click();
   await expect(page).toHaveURL(/\/characters\/1\?page=1&search=Rick$/u);
+  await expect(page.getByText(/loading character details/iu)).toBeVisible();
+
+  releaseDetails();
   await expect(page.getByText('Citadel of Ricks')).toBeVisible();
 
   await page.getByRole('button', { name: /close/iu }).click();
   await expect(page).toHaveURL(/\/characters\?page=1&search=Rick$/u);
   await expect(page.getByText('Citadel of Ricks')).toBeHidden();
+
+  await page.goto('/characters/9999?page=1');
+  await expect(page.getByRole('alert')).toContainText(/character not found/iu);
+  await expect(page.getByText('Rick Sanchez')).toBeVisible();
 });
 
-test('navigates to About and renders 404 on unknown route', async ({ page }) => {
+test('navigates to About with author/course links and renders 404 on unknown route', async ({
+  page,
+}) => {
   await page.goto('/characters?page=1');
 
   await page.getByRole('link', { name: /about/iu }).click();
   await expect(page).toHaveURL(/\/about$/u);
   await expect(page.getByRole('heading', { name: /about/iu })).toBeVisible();
+  await expect(page.getByText(/author:/iu)).toBeVisible();
+  await expect(page.getByRole('link', { name: /rs school react course/iu })).toHaveAttribute(
+    'href',
+    'https://rs.school/courses/reactjs',
+  );
 
   await page.goto('/some-unknown-page');
   await expect(page.getByRole('heading', { name: /page not found/iu })).toBeVisible();
