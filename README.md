@@ -155,3 +155,19 @@ headless, and configured with `--codegen none`.
 > It will **not write your E2E tests** — those are graded work. Playwright's test agents
 > (`npx playwright init-agents`: planner / generator / healer) are not allowed here, and the harness check
 > fails if their files appear.
+
+## Architecture Decision: Context API vs Store
+
+In this application, global state is split between **React Context** and a dedicated **State Management Store** based on update frequency and subscription granularity:
+
+### 1. Theme in React Context (`ThemeContext`)
+
+- **Low update frequency:** Users switch between light and dark themes infrequently.
+- **App-wide impact:** A theme change intentionally affects the entire visual tree, so re-rendering context consumers is expected and inexpensive.
+- **No selective subscription needed:** Every component consuming `useTheme()` needs the current theme value anyway.
+
+### 2. Cart & Products in the Store
+
+- **High update frequency:** Adding items, incrementing/decrementing quantities, and recalculating totals happen frequently during shopping.
+- **Selective subscriptions (Partial Updates):** Unlike React Context—which re-renders **all** consumers whenever its `value` changes (even if wrapped in `React.memo` or reading only a slice of data)—a store lets components subscribe to specific state slices via selectors.
+- **Performance isolation:** Updating an item's quantity in the cart only re-renders the affected item row, the cart summary/badge, and that product's card, leaving unrelated UI components untouched.
