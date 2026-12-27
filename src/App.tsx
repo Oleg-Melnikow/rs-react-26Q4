@@ -1,11 +1,7 @@
-import { Header } from './components/Header/Header';
+import { RouterProvider } from 'react-router';
+import { router } from './router/router';
 import './index.css';
 
 export function App() {
-  return (
-    <div>
-      <Header />
-      <main>Pages</main>
-    </div>
-  );
+  return <RouterProvider router={router} />;
 }
