@@ -1,0 +1,21 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.statusMessage,
+.errorMessage {
+  display: block;
+  padding: 2rem;
+  text-align: center;
+  border-radius: 12px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+}
+
+.errorMessage {
+  color: #ef4444;
+  border-color: #ef4444;
+}
