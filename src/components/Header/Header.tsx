@@ -15,11 +15,10 @@ const NAV_LINKS: NavItem[] = [
 ];
 
 interface HeaderProps {
-  totalItems: number;
   onOpenCart: () => void;
 }
 
-export function Header({ totalItems, onOpenCart }: HeaderProps) {
+export function Header({ onOpenCart }: HeaderProps) {
   return (
     <header className={styles.header}>
       <div className={styles.left}>
@@ -42,7 +41,7 @@ export function Header({ totalItems, onOpenCart }: HeaderProps) {
       </div>
 
       <div className={styles.actions}>
-        <CartTrigger totalItems={totalItems} onOpenCart={onOpenCart} />
+        <CartTrigger onOpenCart={onOpenCart} />
         <ThemeToggle />
       </div>
     </header>

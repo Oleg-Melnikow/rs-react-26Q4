@@ -1,29 +1,29 @@
-import type { CartItem } from '../../types/shop';
-import { CartItemRow } from './CartItemRow';
-import styles from './Cart.module.css';
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import {
+  decrementQuantity,
+  incrementQuantity,
+  removeItem,
+  selectCartItems,
+  selectTotalCount,
+  selectTotalPrice,
+  selectStorageError,
+} from '../../store/slices/cartSlice';
 import { Button } from '../Button/Button';
+import styles from './Cart.module.css';
+import { CartItemRow } from './CartItemRow';
 
 interface CartFlyoutProps {
   isOpen: boolean;
-  items: CartItem[];
-  totalCount: number;
-  totalPrice: number;
   onClose: () => void;
-  onIncrement: (productId: number) => void;
-  onDecrement: (productId: number) => void;
-  onRemove: (productId: number) => void;
 }
 
-export function CartFlyout({
-  isOpen,
-  items,
-  totalCount,
-  totalPrice,
-  onClose,
-  onIncrement,
-  onDecrement,
-  onRemove,
-}: CartFlyoutProps) {
+export function CartFlyout({ isOpen, onClose }: CartFlyoutProps) {
+  const dispatch = useAppDispatch();
+  const items = useAppSelector(selectCartItems);
+  const totalCount = useAppSelector(selectTotalCount);
+  const totalPrice = useAppSelector(selectTotalPrice);
+  const storageError = useAppSelector(selectStorageError);
+
   if (!isOpen) {
     return null;
   }
@@ -35,6 +35,11 @@ export function CartFlyout({
         <Button label="✕" size="sm" variant="ghost" onClick={onClose} aria-label="Close cart" />
       </div>
 
+      {storageError && (
+        <p role="alert" className={styles.storageWarning}>
+          Cart could not be saved to browser storage. Changes may be lost on reload.
+        </p>
+      )}
       {items.length === 0 ? (
         <p className={styles.emptyMessage}>Your cart is empty.</p>
       ) : (
@@ -44,9 +49,9 @@ export function CartFlyout({
               <CartItemRow
                 key={item.product.id}
                 item={item}
-                onIncrement={onIncrement}
-                onDecrement={onDecrement}
-                onRemove={onRemove}
+                onIncrement={(id) => dispatch(incrementQuantity(id))}
+                onDecrement={(id) => dispatch(decrementQuantity(id))}
+                onRemove={(id) => dispatch(removeItem(id))}
               />
             ))}
           </ul>

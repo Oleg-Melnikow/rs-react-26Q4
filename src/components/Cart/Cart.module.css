@@ -26,15 +26,6 @@
   font-size: 1.25rem;
 }
 
-.closeButton {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-
 .emptyMessage {
   margin: 2rem 0;
   text-align: center;
@@ -113,4 +104,13 @@
 
 .removeButton {
   margin-left: auto;
+}
+
+.storageWarning {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  font-size: 0.8rem;
 }

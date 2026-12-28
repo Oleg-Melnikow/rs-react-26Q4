@@ -6,17 +6,9 @@ interface ProductListProps {
   products: Product[];
   isLoading: boolean;
   error: string | null;
-  getQuantityInCart: (productId: number) => number;
-  onAddToCart: (product: Product) => void;
 }
 
-export function ProductList({
-  products,
-  isLoading,
-  error,
-  getQuantityInCart,
-  onAddToCart,
-}: ProductListProps) {
+export function ProductList({ products, isLoading, error }: ProductListProps) {
   if (isLoading) {
     return <output className={styles.statusMessage}>Loading products...</output>;
   }
@@ -36,12 +28,7 @@ export function ProductList({
   return (
     <section className={styles.grid} aria-label="Product catalog">
       {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          product={product}
-          quantityInCart={getQuantityInCart(product.id)}
-          onAddToCart={onAddToCart}
-        />
+        <ProductCard key={product.id} product={product} />
       ))}
     </section>
   );

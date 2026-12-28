@@ -1,14 +1,17 @@
+import { useAppDispatch, useAppSelector } from '../../store/hooks';
+import { addItem, selectItemQuantity } from '../../store/slices/cartSlice';
 import type { Product } from '../../types/shop';
 import { Button } from '../Button/Button';
 import styles from './ProductCard.module.css';
 
 interface ProductCardProps {
   product: Product;
-  quantityInCart: number;
-  onAddToCart: (product: Product) => void;
 }
 
-export function ProductCard({ product, quantityInCart, onAddToCart }: ProductCardProps) {
+export function ProductCard({ product }: ProductCardProps) {
+  const dispatch = useAppDispatch();
+  const quantityInCart = useAppSelector((state) => selectItemQuantity(state, product.id));
+
   const buttonLabel = quantityInCart > 0 ? `In Cart (${quantityInCart})` : 'Add to Cart';
 
   return (
@@ -28,7 +31,7 @@ export function ProductCard({ product, quantityInCart, onAddToCart }: ProductCar
       <div className={styles.footer}>
         <span className={styles.price}>${product.price.toFixed(2)}</span>
 
-        <Button label={buttonLabel} variant="primary" onClick={() => onAddToCart(product)} />
+        <Button label={buttonLabel} variant="primary" onClick={() => dispatch(addItem(product))} />
       </div>
     </article>
   );

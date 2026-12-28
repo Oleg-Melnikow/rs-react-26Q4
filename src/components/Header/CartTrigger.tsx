@@ -1,11 +1,14 @@
+import { useAppSelector } from '../../store/hooks';
+import { selectTotalCount } from '../../store/slices/cartSlice';
 import styles from './Header.module.css';
 
 interface CartTriggerProps {
-  totalItems: number;
   onOpenCart: () => void;
 }
 
-export function CartTrigger({ totalItems, onOpenCart }: CartTriggerProps) {
+export function CartTrigger({ onOpenCart }: CartTriggerProps) {
+  const totalItems = useAppSelector(selectTotalCount);
+
   return (
     <button
       type="button"
