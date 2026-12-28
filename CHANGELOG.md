@@ -26,3 +26,12 @@
 - **Concepts explained:** Сбой persistence не обязан блокировать состояние в памяти; важно явно сообщать о несохранённых изменениях.
 - **TODO:** Реализовать обработку ошибок и проверить сценарии недоступного/невалидного localStorage.
 - **Skills used:** /state-review
+
+## 2026-12-28 — Разделение Context и Redux store
+
+- **Did:** Определено распределение глобального состояния: тема хранится в `ThemeContext`, каталог и корзина — в Redux store через `productsSlice` и `cartSlice`.
+- **Options considered:** Theme in React Context vs Redux; cart and products in Context vs Redux; a shared global store vs split state ownership.
+- **Decision & justification:** Тема помещена в Context потому что меняется редко и затрагивает всё дерево целиком. Корзина и каталог помещены в Redux, поскольку корзина обновляется часто и требует выборочной подписки через селекторы, а изменение Context value затрагивает всех потребителей.
+- **Concepts explained:** Context распространяет одно значение всем consumers, тогда как Redux selectors позволяют компонентам подписаться на отдельные состояния или производные значения.
+- **TODO:** Проверить selective subscriptions и стабильность Context value при дальнейшей реализации/тестах.
+- **Skills used:** /log-decision
