@@ -2,6 +2,7 @@ export type Theme = 'light' | 'dark';
 
 export interface ThemeContextValue {
   theme: Theme;
+  storageError: boolean;
   toggleTheme: () => void;
 }
 
