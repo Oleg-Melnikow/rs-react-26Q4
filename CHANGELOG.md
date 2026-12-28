@@ -8,3 +8,12 @@
 - **Concepts explained:** RTK provides createSlice-based reducers/selectors, immutable updates through Immer, Redux DevTools debugging, and a Redux ecosystem pairing with RTK Query.
 - **TODO:** Revisit the exact cart store shape and persistence approach at their respective implementation decision points.
 - **Skills used:** /log-decision
+
+## 2026-12-28 — Redux store shape and cart persistence
+
+- **Did:** Defined separate `productsSlice` and `cartSlice`; chose normalized `Record<number, CartItem>` cart items with memoized derived selectors; chose `store.subscribe` persistence with validated `preloadedState` hydration.
+- **Options considered:** Separate vs combined slices; normalized record vs array for cart items; `store.subscribe` vs persistence middleware or custom hook.
+- **Decision & justification:** Separate slices follow SRP and prepare for RTK Query; normalized keyed state supports O(1) cart operations, avoids duplicates, and allows selective subscriptions; memoized selectors derive totals; subscription-based `localStorage` persistence with validated startup hydration handles invalid stored JSON safely.
+- **Concepts explained:** None in this exchange; the entry captures the student's design rationale.
+- **TODO:** Implement the slices, selectors, and persistence; revisit testing and E2E decisions when those steps are reached.
+- **Skills used:** /log-decision
