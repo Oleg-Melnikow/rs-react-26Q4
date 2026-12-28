@@ -1,0 +1,22 @@
+.container {
+  max-width: 480px;
+  margin: 2rem auto;
+  padding: 2rem;
+  text-align: center;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--error-color, #ef4444);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+
+.title {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  color: var(--error-color, #ef4444);
+}
+
+.message {
+  margin: 0 0 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}

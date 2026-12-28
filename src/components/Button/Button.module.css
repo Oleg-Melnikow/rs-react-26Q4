@@ -1,0 +1,76 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* Размеры */
+.sm {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 0.45rem;
+  font-size: 0.85rem;
+}
+
+.md {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+
+/* Варианты */
+.primary {
+  border: none;
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.secondary {
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.secondary:hover:not(:disabled) {
+  border-color: var(--accent-color);
+}
+
+.danger {
+  border: none;
+  background: transparent;
+  color: #ef4444;
+}
+
+.danger:hover:not(:disabled) {
+  background-color: rgb(239 68 68 / 0.1);
+}
+
+.ghost {
+  border: 1px solid var(--border-color);
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.ghost:hover:not(:disabled) {
+  border-color: var(--accent-color);
+}
